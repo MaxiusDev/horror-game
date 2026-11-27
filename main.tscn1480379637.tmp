@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bj7ly5ll5br3d"]
+
+[ext_resource type="PackedScene" uid="uid://dxubhtgkfq7ld" path="res://player.tscn" id="1_ig7tw"]
+
+[node name="Node3D" type="Node3D" unique_id=1318904955]
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=992059691]
+use_collision = true
+size = Vector3(10, 0.5, 10)
+
+[node name="Player" parent="." unique_id=1579244093 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1884965, 0)
