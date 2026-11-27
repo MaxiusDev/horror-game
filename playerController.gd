@@ -1,9 +1,12 @@
 extends CharacterBody3D
 
-var speed = 5.0
-var jumpVelocity = 4.5
+@export_category("General Settings ⚙️")
+@export var speed = 5.0
+@export var jumpVelocity = 4.5
+@export var mouseSensitivity = 0.002
 
-@onready var camera = $PlayerCamera
+@onready var head = $Head
+@onready var camera = $Head/PlayerCamera
 
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -16,7 +19,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jumpVelocity
 
 	var input_dir := Input.get_vector("left", "right", "up", "down")
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	var direction = (head.global_transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	
 	if direction:
 		velocity.x = direction.x * speed
@@ -37,5 +40,7 @@ func _input(event):
 	moveCamera(event)
 
 func moveCamera(event : InputEvent):
-	if event == InputEventMouseMotion:
-		pass
+	if event is InputEventMouseMotion:
+		rotate_y(-event.relative.x * mouseSensitivity)
+		head.rotate_x(-event.relative.y * mouseSensitivity)
+		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-75), deg_to_rad(75))
