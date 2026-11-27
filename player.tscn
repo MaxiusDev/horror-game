@@ -16,5 +16,10 @@ mesh = SubResource("CapsuleMesh_0xm2m")
 shape = SubResource("CapsuleShape3D_51meb")
 
 [node name="Head" type="Node3D" parent="." unique_id=994973952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.80264056, 0)
 
 [node name="PlayerCamera" type="Camera3D" parent="Head" unique_id=2145838438]
+
+[node name="InteractionRaycast" type="RayCast3D" parent="Head/PlayerCamera" unique_id=1717643705]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+target_position = Vector3(0, -2, 0)

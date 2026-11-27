@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bj7ly5ll5br3d"]
 
 [ext_resource type="PackedScene" uid="uid://dxubhtgkfq7ld" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://pkhypsn0scma" path="res://door.gd" id="2_0xm2m"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -13,6 +14,12 @@ sky_material = SubResource("ProceduralSkyMaterial_ig7tw")
 background_mode = 2
 sky = SubResource("Sky_0xm2m")
 glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
+size = Vector3(1.5, 2, 0.125)
+
+[sub_resource type="BoxMesh" id="BoxMesh_51meb"]
+size = Vector3(1.5, 2, 0.125)
 
 [node name="Node3D" type="Node3D" unique_id=1318904955]
 
@@ -28,4 +35,17 @@ use_collision = true
 size = Vector3(10, 0.5, 10)
 
 [node name="Player" parent="." unique_id=1579244093 instance=ExtResource("1_ig7tw")]
-transform = Transform3D(0.593223, 0, -0.8050382, 0, 1, 0, 0.8050382, 0, 0.593223, 0, 1.1884965, 0)
+transform = Transform3D(0.7575066, 0, 0, 0, 0.7575066, 0, 0, 0, 0.7575066, 0, 1.0075067, 0)
+
+[node name="Door" type="StaticBody3D" parent="." unique_id=836176152]
+transform = Transform3D(1, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 1, 0, 1.25, -2.7472374)
+script = ExtResource("2_0xm2m")
+openedVector = Vector3(0, -105, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Door" unique_id=2029512134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0)
+shape = SubResource("BoxShape3D_ig7tw")
+
+[node name="Mesh" type="MeshInstance3D" parent="Door" unique_id=400322988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0)
+mesh = SubResource("BoxMesh_51meb")

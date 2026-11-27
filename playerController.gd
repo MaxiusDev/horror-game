@@ -7,6 +7,7 @@ extends CharacterBody3D
 
 @onready var head = $Head
 @onready var camera = $Head/PlayerCamera
+@onready var interactionRayCast = $Head/PlayerCamera/InteractionRaycast
 
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
