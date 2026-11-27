@@ -4,15 +4,21 @@
 [ext_resource type="Script" uid="uid://pkhypsn0scma" path="res://door.gd" id="2_0xm2m"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0.30228022, 0.30878824, 0.32181793, 1)
+sky_curve = 0.06997757
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
 [sub_resource type="Sky" id="Sky_0xm2m"]
 sky_material = SubResource("ProceduralSkyMaterial_ig7tw")
 
 [sub_resource type="Environment" id="Environment_h2yge"]
-background_mode = 2
+background_mode = 1
+background_color = Color(0.07762883, 0.07762881, 0.07762881, 1)
 sky = SubResource("Sky_0xm2m")
+reflected_light_source = 1
+ssil_enabled = true
+sdfgi_energy = 0.0
 glow_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
@@ -29,18 +35,24 @@ environment = SubResource("Environment_h2yge")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=38168896]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
-
-[node name="Floor" type="CSGBox3D" parent="." unique_id=992059691]
-use_collision = true
-size = Vector3(10, 0.5, 10)
+sky_mode = 2
 
 [node name="Player" parent="." unique_id=1579244093 instance=ExtResource("1_ig7tw")]
-transform = Transform3D(0.7575066, 0, 0, 0, 0.7575066, 0, 0, 0, 0.7575066, 0, 1.0075067, 0)
+transform = Transform3D(0.7575066, 0, 0, 0, 0.7575066, 0, 0, 0, 0.7575066, 0, 1.0075067, -9.5)
+
+[node name="PlayerCamera" parent="Player/Head" parent_id_path=PackedInt32Array(1579244093, 994973952) index="0" unique_id=2145838438]
+fov = 100.0
+
+[node name="SpotLight3D" parent="Player/Head" parent_id_path=PackedInt32Array(1579244093, 994973952) index="1" unique_id=759037671]
+light_specular = 5.0
+spot_range = 9.0
+spot_attenuation = 1.5
+spot_angle = 41.585995
+spot_angle_attenuation = 0.90124786
 
 [node name="Door" type="StaticBody3D" parent="." unique_id=836176152]
 transform = Transform3D(1, 0, 2.9802322e-08, 0, 1, 0, -2.9802322e-08, 0, 1, 0, 1.25, -2.7472374)
 script = ExtResource("2_0xm2m")
-openedVector = Vector3(0, -105, 0)
 
 [node name="Collision" type="CollisionShape3D" parent="Door" unique_id=2029512134]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0)
@@ -49,3 +61,55 @@ shape = SubResource("BoxShape3D_ig7tw")
 [node name="Mesh" type="MeshInstance3D" parent="Door" unique_id=400322988]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0)
 mesh = SubResource("BoxMesh_51meb")
+
+[node name="World" type="CSGCombiner3D" parent="." unique_id=594100925]
+use_collision = true
+
+[node name="Floor" type="CSGBox3D" parent="World" unique_id=992059691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, -3.8125)
+use_collision = true
+size = Vector3(11.5, 0.5, 17.625)
+
+[node name="Ceiling" type="CSGBox3D" parent="World" unique_id=958334082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 3.875, -7.625)
+use_collision = true
+size = Vector3(11.5, 0.5, 10)
+
+[node name="Wall" type="CSGBox3D" parent="World" unique_id=1817201665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.25, -2.75)
+use_collision = true
+size = Vector3(5, 2, 0.25)
+
+[node name="Wall2" type="CSGBox3D" parent="World" unique_id=1568446122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.9375, -12.5)
+use_collision = true
+size = Vector3(11.5, 3.375, 0.25)
+
+[node name="Wall3" type="CSGBox3D" parent="World" unique_id=1825560990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.375, 1.9375, -7.625)
+use_collision = true
+size = Vector3(0.25, 3.375, 9.5)
+
+[node name="Wall4" type="CSGBox3D" parent="World" unique_id=975123794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.875, 1.9375, -7.625)
+use_collision = true
+size = Vector3(0.25, 3.375, 9.5)
+
+[node name="Wall5" type="CSGBox3D" parent="World" unique_id=1892971963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.25, -2.75)
+use_collision = true
+size = Vector3(5, 2, 0.25)
+
+[node name="Wall6" type="CSGBox3D" parent="World" unique_id=469782752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 2.9375, -2.75)
+use_collision = true
+size = Vector3(11.5, 1.375, 0.25)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1311143368]
+transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.9659258, 0.875, 4.375, 7.5)
+light_color = Color(0.00014843524, 0.34318188, 0.9947503, 1)
+light_energy = 3.0
+spot_range = 11.75
+spot_angle = 33.926388
+
+[editable path="Player"]
